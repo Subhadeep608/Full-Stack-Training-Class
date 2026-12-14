@@ -1,20 +1,377 @@
-*{
+* {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-.profile-card{
-  background-color: aqua;
-  color: rgb(0, 0, 0);
-  width: 100%;
-  padding: 20px;
+/* Main Background */
+.user-form-main {
+  min-height: 100vh;
+  padding: 50px 25px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg,
+      #667eea 0%,
+      #764ba2 50%,
+      #f093fb 100%);
+  box-sizing: border-box;
 }
-.profile_section{
+
+/* Main Heading */
+.user-form-main h2 {
+  text-align: center;
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Registration Form */
+.user-form-main form {
+  max-width: 480px;
+  margin: 0 auto 55px;
+  padding: 35px;
   display: flex;
+  flex-direction: column;
   gap: 20px;
-  width: 100%;
+
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 20px;
+
+  box-shadow: 0 15px 40px rgba(31, 38, 135, 0.25);
+  box-sizing: border-box;
 }
-.profile_section div{
-  width: 30%;
+
+/* Input Fields */
+.user-form-main input {
+  width: 100%;
+  padding: 15px 18px;
+  font-size: 15px;
+  color: #292345;
+
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid transparent;
+  border-radius: 10px;
+
+  outline: none;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+.user-form-main input::placeholder {
+  color: #88839a;
+}
+
+.user-form-main input:focus {
+  background: #ffffff;
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.2);
+}
+
+/* Submit Button */
+.user-form-main button {
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+
+  background: linear-gradient(135deg,
+      #ff6ec4,
+      #7873f5);
+
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.3);
+}
+
+.user-form-main button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(79, 70, 229, 0.4);
+}
+
+.user-form-main button:active {
+  transform: scale(0.97);
+}
+
+/* User Cards Grid */
+.user-container {
+  max-width: 1100px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit,
+      minmax(260px, 1fr));
+
+  gap: 25px;
+}
+
+/* Individual User Card */
+.user-card {
+  padding: 25px;
+  border-radius: 18px;
+
+  background: linear-gradient(135deg,
+      #ffffff,
+      #e9e7ff);
+
+  border: 1px solid rgba(255, 255, 255, 0.6);
+
+  box-shadow: 0 10px 30px rgba(31, 38, 135, 0.2);
+
+  transition: all 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Card Hover Effect */
+.user-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 35px rgba(31, 38, 135, 0.3);
+}
+
+/* Card Heading */
+.user-card h3 {
+  color: #5b35a5;
+  font-size: 22px;
+  margin: 0 0 18px;
+  padding-bottom: 12px;
+
+  border-bottom: 2px solid #d8ccff;
+  overflow-wrap: anywhere;
+}
+
+/* Card Details */
+.user-card p {
+  color: #514b68;
+  font-size: 14px;
+  margin: 12px 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* Card Detail Highlight */
+.user-card p:first-of-type {
+  font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .user-form-main {
+    padding: 35px 18px;
+  }
+
+  .user-form-main h2 {
+    font-size: 25px;
+  }
+
+  .user-form-main form {
+    padding: 25px 20px;
+  }
+
+  .user-container {
+    grid-template-columns: repeat(auto-fit,
+        minmax(220px, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .user-form-main {
+    padding: 25px 14px;
+  }
+
+  .user-form-main h2 {
+    font-size: 22px;
+  }
+
+  .user-form-main form {
+    padding: 22px 16px;
+  }
+
+  .user-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Main Container */
+.user-form-wrapper {
+  max-width: 1000px;
+  margin: 50px auto;
+  padding: 30px;
+  font-family: Arial, sans-serif;
+  color: #222;
+}
+
+/* Headings */
+.user-form-wrapper h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #222;
+  font-size: 26px;
+}
+
+/* Form */
+.user-form-wrapper form {
+  max-width: 500px;
+  margin: 0 auto 50px;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Input Fields */
+.user-form-wrapper input {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  font-size: 15px;
+  outline: none;
+  box-sizing: border-box;
+  transition: 0.3s ease;
+}
+
+.user-form-wrapper input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+/* Submit Button */
+.user-form-wrapper button {
+  padding: 13px;
+  background: linear-gradient(135deg, #6366f1, #4338ca);
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.user-form-wrapper button:hover {
+  background: linear-gradient(135deg, #4f46e5, #3730a3);
+  transform: translateY(-2px);
+}
+
+/* User Cards Container */
+.user-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 22px;
+  margin-top: 25px;
+}
+
+/* Individual User Card */
+.user-card {
+  background: #ffffff;
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  transition: 0.3s ease;
+}
+
+.user-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+}
+
+.user-card h3 {
+  margin: 0 0 15px;
+  font-size: 20px;
+  color: #4338ca;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 12px;
+}
+
+.user-card p {
+  font-size: 14px;
+  color: #555;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  .user-form-wrapper {
+    padding: 15px;
+    margin: 20px auto;
+  }
+
+  .user-form-wrapper form {
+    padding: 20px;
+  }
+
+  .user-form-wrapper h2 {
+    font-size: 22px;
+  }
+
+  .user-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+/* Submitted Date */
+.submitted-date {
+  font-size: 12px !important;
+  color: #777 !important;
+  padding-top: 10px;
+  border-top: 1px solid #d8ccff;
+  margin-top: 15px !important;
+}
+
+/* Edit and Save Button */
+.user-card button {
+  width: 100%;
+  padding: 11px;
+  margin-top: 12px;
+
+  background: linear-gradient(135deg,
+      #667eea,
+      #764ba2);
+
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+
+  transition: 0.3s ease;
+}
+
+.user-card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+/* Save Changes Button */
+.user-form-main form button {
+  background: linear-gradient(135deg,
+      #11998e,
+      #38ef7d);
+}
+
+.user-form-main form button:hover {
+  background: linear-gradient(135deg,
+      #0b8077,
+      #20ce64);
 }
