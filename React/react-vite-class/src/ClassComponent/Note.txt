@@ -1,0 +1,14 @@
+- A class component is a React component written as a JavaScript class that extends React.Component.
+-It keeps its data in this.state, updates it with this.setState(), and must have a render() method that returns JSX.
+
+
+- State lives in this.state, which must be an object, eg- this.state = { count: 0 };
+- Never change it directly (this.state.count = 1); always call setState. Like-  this.setState(count=1)
+
+
+| Class                      | Hook equivalent  / function              |
+| -------------------------- | ---------------------------------------- |
+| this.state / this.setState | useState                                 |
+| componentDidMount          | useEffect(() => {...}, [dependency])               |
+| componentWillUnmount       | cleanup function returned from useEffect |
+| this.props   parameter     | props parameter                          |
